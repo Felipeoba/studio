@@ -123,6 +123,9 @@ export default function LinksPage() {
             height={75}
           />
         </div>
+        <div className="text-center mt-2">
+          <p className="text-sm text-muted-foreground/90">FLP - 2025</p>
+        </div>
       </main>
       <footer className="text-center mt-16 text-muted-foreground/80">
         <p>&copy; {new Date().getFullYear()} LinkLeap by YOUCOM. Todos os direitos reservados.</p>
