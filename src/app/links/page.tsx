@@ -2,6 +2,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
+import Image from 'next/image';
 
 interface CourseLink {
   theme: string;
@@ -113,6 +114,14 @@ export default function LinksPage() {
           <p className="text-primary text-2xl font-bold uppercase">
             BONS ESTUDOS!
           </p>
+        </div>
+        <div className="flex justify-center mt-8">
+          <Image
+            src="/logo-2.png"
+            alt="Youcom Logo"
+            width={150}
+            height={75}
+          />
         </div>
       </main>
       <footer className="text-center mt-16 text-muted-foreground/80">
