@@ -1,48 +1,68 @@
-import { CourseCard, type Course } from './course-card';
-import { Users, Megaphone, Store, BrainCircuit, BarChart, Gem } from 'lucide-react';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
-const courses: Course[] = [
+interface CourseLink {
+  theme: string;
+  institution: string;
+  url: string;
+}
+
+const courseLinks: CourseLink[] = [
   {
-    title: "Atendimento ao Cliente de Excelência",
-    description: "Aprenda técnicas para encantar seus clientes e fidelizá-los, criando uma base de fãs para sua marca.",
-    url: "#",
-    icon: Users,
-    category: "Atendimento"
+    theme: 'Atendimento ao cliente',
+    institution: 'SEBRAE',
+    url: 'https://sebrae.com.br/sites/PortalSebrae/cursosonline/atendimento-ao-cliente%2C0b3a0e7df4539910VgnVCM1000001b00320aRCRD?utm_source=chatgpt.com',
   },
   {
-    title: "Marketing Digital para Iniciantes",
-    description: "Domine as ferramentas essenciais de marketing digital e impulsione a visibilidade do seu negócio online.",
-    url: "#",
-    icon: Megaphone,
-    category: "Marketing"
+    theme: 'Qualidade do atendimento ao cliente',
+    institution: 'SEBRAE',
+    url: 'https://sebrae.com.br/sites/PortalSebrae/cursosonline/qualidade-no-atendimento-ao-cliente%2Cb680b8a6a28bb610VgnVCM1000004c00210aRCRD?utm_source=chatgpt.com',
   },
   {
-    title: "Gestão de Varejo Moderno",
-    description: "Estratégias para otimizar operações, gerenciar estoques e maximizar a lucratividade da sua loja.",
-    url: "#",
-    icon: Store,
-    category: "Varejo"
+    theme: 'Vendas no Varejo',
+    institution: 'UP CURSOS',
+    url: 'https://upcursosgratis.com.br/curso-online-gratis/vendas-no-varejo?utm_source=chatgpt.com',
   },
   {
-    title: "Inteligência Emocional em Vendas",
-    description: "Desenvolva habilidades para entender e influenciar clientes, construindo relações de confiança e fechando mais negócios.",
-    url: "#",
-    icon: BrainCircuit,
-    category: "Vendas"
+    theme: 'Consultor de Varejo',
+    institution: 'APOIA',
+    url: 'https://www.apoia.com.br/cursos/cursos-de-varejo/curso-de-consultor-de-varejo-b2bc6/?utm_source=chatgpt.com',
   },
   {
-    title: "Análise de Dados para Varejo",
-    description: "Utilize dados para tomar decisões mais inteligentes, prever tendências e personalizar a experiência de compra.",
-    url: "#",
-    icon: BarChart,
-    category: "Dados"
+    theme: 'Gestão de Atacado e Varejo',
+    institution: 'UNIEDUCAR',
+    url: 'https://unieducar.org.br/catalogo/curso-gratis/gestao-de-atacado-e-varejo-gratuito-0?utm_source=chatgpt.com',
   },
   {
-    title: "Técnicas de Vendas e Negociação",
-    description: "Aperfeiçoe sua abordagem de vendas com técnicas comprovadas para persuadir e negociar com maestria.",
-    url: "#",
-    icon: Gem,
-    category: "Premium"
+    theme: 'Marketing de Varejo',
+    institution: 'EDUNE CURSOS',
+    url: 'https://www.edunecursos.com.br/curso/marketing-de-varejo?utm_source=chatgpt.com',
+  },
+  {
+    theme: 'Técnicas de Vendas',
+    institution: 'EDUNE CURSOS',
+    url: 'https://www.edunecursos.com.br/curso/curso-online-gratuito-tecnicas-de-vendas?utm_source=chatgpt.com',
+  },
+  {
+    theme: 'Estratégia De Venda Para Varejo',
+    institution: 'SIMPLIFICA',
+    url: 'https://www.cursosimplifica.com.br/curso/estrategia-de-venda-para-varejo?utm_source=chatgpt.com',
+  },
+  {
+    theme: 'Merchandising',
+    institution: 'PENSAR CURSOS',
+    url: 'https://www.pensarcursos.com.br/curso/merchandising?utm_source=google&utm_medium=&utm_campaign=21555048388&utm_content=&utm_term=&gad_source=1&gad_campaignid=21544821297&gbraid=0AAAAAD3Ezt1iWHc_dDwn0sGm9IMWduRby&gclid=Cj0KCQjw3OjGBhDYARIsADd-uX5bPm7quOZssHyUh2D1xcWx37gu0oWl-6q8cugBeWXvsgdn3PrHpdcaApRKEALw_wcB#google_vignette',
+  },
+  {
+    theme: 'Pesquisa de Mercado',
+    institution: 'PRIME CURSOS',
+    url: 'https://www.primecursos.com.br/pesquisa-de-mercado/',
+  },
+  {
+    theme: 'Atendimento ao cliente - VIDEOS',
+    institution: 'SEBRAE',
+    url: 'https://sebrae.com.br/sites/PortalSebrae/ufs/ba/videos/v%C3%ADdeos/como-atender-bem-o-cliente-7-dicas-simples-e-r%C3%A1pidas-para-aplicar-no-seu-neg%C3%B3cio-com-erik-penna%2Cefce8ce1d469f810VgnVCM1000001b00320aRCRD',
   },
 ];
 
@@ -63,10 +83,35 @@ export default function LinksPage() {
           Escolha um dos temas abaixo para ampliar seus conhecimentos sobre atendimento ao cliente, marketing, varejo e muito mais!
         </p>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {courses.map((course, index) => (
-            <CourseCard key={index} course={course} />
-          ))}
+        <Card className="overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="font-bold text-card-foreground">TEMA / CURSO</TableHead>
+                <TableHead className="font-bold text-card-foreground">INSTITUIÇÃO</TableHead>
+                <TableHead className="font-bold text-card-foreground text-right">LINK DE ACESSO</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {courseLinks.map((link, index) => (
+                <TableRow key={index}>
+                  <TableCell>{link.theme}</TableCell>
+                  <TableCell>{link.institution}</TableCell>
+                  <TableCell className="text-right">
+                    <Button asChild size="sm">
+                      <Link href={link.url} target="_blank" rel="noopener noreferrer">Acessar</Link>
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
+
+        <div className="text-center mt-12">
+          <p className="text-primary text-2xl font-bold uppercase">
+            BONS ESTUDOS!
+          </p>
         </div>
       </main>
       <footer className="text-center mt-16 text-muted-foreground/80">

@@ -41,3 +41,6 @@ export function CourseCard({ course }: CourseCardProps) {
     </Card>
   );
 }
+
+// Added Card to this import to be used in links/page.tsx
+export { Card };
